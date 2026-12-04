@@ -2627,25 +2627,17 @@ html,body{overflow-x:clip}
 })();</script>
 
 <style id="card-copy-box">
-/* Caixinha atrás do texto dos cards da vitrine (legibilidade) */
-#vitrine .product-card .product-card__copy{
-  position:relative;z-index:4;
-  margin:0 14px 14px;
-  width:auto;max-width:calc(100% - 28px);box-sizing:border-box;
-  padding:16px 18px 17px;
-  background:rgba(3,22,45,.82);
-  -webkit-backdrop-filter:blur(10px) saturate(1.1);
-  backdrop-filter:blur(10px) saturate(1.1);
-  border:1px solid rgba(240,203,131,.22);
-  border-radius:14px;
-  box-shadow:0 10px 28px rgba(0,0,0,.28);
-}
-#vitrine .product-card .product-card__copy h3{text-shadow:none;padding-right:46px}
-#vitrine .product-card .product-card__copy p{color:rgba(255,255,255,.9);margin-top:6px}
-#vitrine .product-card .product-card__copy::before{left:18px;top:-1px}
-@media (max-width:640px){
-  #vitrine .product-card .product-card__copy{margin:0 10px 10px;max-width:calc(100% - 20px);padding:14px 15px 15px}
-  #vitrine .product-card .product-card__copy::before{left:15px}
+/* v7: imagem inteira em cima, texto embaixo — tudo dentro do mesmo card */
+#vitrine .product-grid.catalog-grid{grid-auto-rows:auto!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n){height:auto!important;min-height:0!important;aspect-ratio:auto!important;justify-content:flex-start!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) .product-card__media{position:relative!important;inset:auto!important;flex:0 0 auto!important;width:100%!important;height:clamp(200px,17vw,250px)!important;aspect-ratio:auto!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) .product-card__media::after{display:none!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) .product-card__media img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) .product-card__copy{flex:1 1 auto!important;margin-top:0!important;padding:18px 22px 22px!important;background:linear-gradient(180deg,#04264D 0%,#021327 100%)!important;border-top:1px solid rgba(240,203,131,.28)}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) h3{text-shadow:none!important}
+#vitrine .product-grid.catalog-grid .product-card:nth-child(n) p{color:rgba(255,255,255,.86)!important}
+@media (max-width:767px){
+  #vitrine .product-grid.catalog-grid .product-card:nth-child(n) .product-card__media{height:auto!important;aspect-ratio:4/3!important}
 }
 </style>
 </body></html>
