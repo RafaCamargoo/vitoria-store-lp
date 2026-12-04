@@ -2626,4 +2626,26 @@ html,body{overflow-x:clip}
   requestAnimationFrame(frame);
 })();</script>
 
+<style id="card-copy-box">
+/* Caixinha atrás do texto dos cards da vitrine (legibilidade) */
+#vitrine .product-card .product-card__copy{
+  position:relative;z-index:4;
+  margin:0 14px 14px;
+  width:auto;max-width:calc(100% - 28px);box-sizing:border-box;
+  padding:16px 18px 17px;
+  background:rgba(3,22,45,.82);
+  -webkit-backdrop-filter:blur(10px) saturate(1.1);
+  backdrop-filter:blur(10px) saturate(1.1);
+  border:1px solid rgba(240,203,131,.22);
+  border-radius:14px;
+  box-shadow:0 10px 28px rgba(0,0,0,.28);
+}
+#vitrine .product-card .product-card__copy h3{text-shadow:none;padding-right:46px}
+#vitrine .product-card .product-card__copy p{color:rgba(255,255,255,.9);margin-top:6px}
+#vitrine .product-card .product-card__copy::before{left:18px;top:-1px}
+@media (max-width:640px){
+  #vitrine .product-card .product-card__copy{margin:0 10px 10px;max-width:calc(100% - 20px);padding:14px 15px 15px}
+  #vitrine .product-card .product-card__copy::before{left:15px}
+}
+</style>
 </body></html>
